@@ -1,0 +1,108 @@
+==============================================================================
+  FOUR-CLASS CHECKPOINT COMPARISON REPORT: V1 vs. V2
+  Classes: BPSK, QPSK, 8PSK, 16QAM (RadioML 'QAM16')
+==============================================================================
+
+1. EVALUATION METHODOLOGY & REPRODUCIBILITY
+------------------------------------------------------------------------------
+  Dataset               : RadioML 2016.10A (RML2016.10a_dict.pkl)
+  Preprocessing         : SignalPreprocessor (target_length=128, max_abs norm)
+  Split Procedure       : Exact 70/15/15 seeded permutation (seed=42)
+  Shared Test Samples   : 12,079 samples (filtered to 4 target classes)
+  Samples per Class     :
+    - BPSK    : 2,941 test samples
+    - QPSK    : 2,918 test samples
+    - 8PSK    : 3,121 test samples
+    - 16QAM   : 3,099 test samples
+  Input Tensor Shape    : [12079, 2, 128]
+  Inference Guarantee   : Identical test tensors, no training/fine-tuning, model.eval()
+
+2. HEAD-TO-HEAD FOUR-CLASS COMPARISON (RESTRICTED 4-WAY ARGMAX)
+------------------------------------------------------------------------------
+  Metric                       V1 (Baseline)    V2 (Residual) Difference (V1 - V2)
+  ----------------------------------------------------------------------------
+  Overall Accuracy                    68.02%           67.46%             +0.56% pts
+  Macro F1-Score                      69.01%           67.36%             +1.65% pts
+  Weighted F1-Score                   68.99%           67.36%             +1.62% pts
+  Macro Precision                     75.21%           67.37%             +7.85% pts
+  Macro Recall                        67.90%           67.45%             +0.45% pts
+
+3. PER-CLASS METRICS BREAKDOWN
+------------------------------------------------------------------------------
+  V1 Checkpoint (best_model.pt):
+    Class         Precision       Recall     F1-Score    Support     Accuracy
+    ----------------------------------------------------------------
+    BPSK             0.8795       0.6678       0.7592       2941       66.78%
+    QPSK             0.6435       0.6292       0.6363       2918       62.92%
+    8PSK             0.5037       0.8270       0.6261       3121       82.70%
+    16QAM            0.9818       0.5921       0.7387       3099       59.21%
+
+  V2 Checkpoint (best_model_v2.pt):
+    Class         Precision       Recall     F1-Score    Support     Accuracy
+    ----------------------------------------------------------------
+    BPSK             0.6795       0.7324       0.7050       2941       73.24%
+    QPSK             0.6599       0.6165       0.6375       2918       61.65%
+    8PSK             0.6429       0.6206       0.6316       3121       62.06%
+    16QAM            0.7123       0.7286       0.7204       3099       72.86%
+
+4. CONFUSION MATRICES (Rows: True Class, Columns: Predicted Class)
+------------------------------------------------------------------------------
+  V1 Confusion Matrix:
+  True \ Pred        BPSK       QPSK       8PSK      16QAM
+  ------------------------------------------------------
+  BPSK               1964        259        718          0
+  QPSK                 87       1836        981         14
+  8PSK                 94        426       2581         20
+  16QAM                88        332        844       1835
+
+  V2 Confusion Matrix:
+  True \ Pred        BPSK       QPSK       8PSK      16QAM
+  ------------------------------------------------------
+  BPSK               2154        255        311        221
+  QPSK                364       1799        430        325
+  8PSK                395        423       1937        366
+  16QAM               257        249        335       2258
+
+5. TOP CONFUSION PATTERNS
+------------------------------------------------------------------------------
+  V1 Top Misclassifications:
+    - True QPSK   -> Pred 8PSK  : 981 samples (33.62% of true)
+    - True 16QAM  -> Pred 8PSK  : 844 samples (27.23% of true)
+    - True BPSK   -> Pred 8PSK  : 718 samples (24.41% of true)
+    - True 8PSK   -> Pred QPSK  : 426 samples (13.65% of true)
+  V2 Top Misclassifications:
+    - True QPSK   -> Pred 8PSK  : 430 samples (14.74% of true)
+    - True 8PSK   -> Pred QPSK  : 423 samples (13.55% of true)
+    - True 8PSK   -> Pred BPSK  : 395 samples (12.66% of true)
+    - True 8PSK   -> Pred 16QAM : 366 samples (11.73% of true)
+
+6. STATISTICAL SIGNIFICANCE ANALYSIS (MCNEMAR PAIRED TEST)
+------------------------------------------------------------------------------
+  Both V1 & V2 Correct      : 7,024 samples
+  Only V1 Correct           : 1,192 samples
+  Only V2 Correct           : 1,124 samples
+  Both Incorrect            : 2,739 samples
+  Discordant Samples        : 2,316
+  McNemar Test Statistic    : 1.9383
+  p-value (two-sided)       : 1.6384e-01
+  Statistically Significant : False
+  Finding                   : The difference is NOT statistically significant (p = 0.1638 >= 0.05); the models perform with comparable accuracy on these samples.
+
+7. UNRESTRICTED 11-CLASS CONTEXT (OPEN-WORLD RECOGNITION)
+------------------------------------------------------------------------------
+  When the models predict over all 11 classes for these 4-class samples:
+  V1 Unrestricted Exact Match Accuracy : 47.30%
+  V2 Unrestricted Exact Match Accuracy : 56.38%
+  Explanation:
+    In the full 11-class space, V1 frequently misclassifies 16QAM as 64QAM and
+    8PSK as QPSK/PAM4. V2 has stronger overall discrimination against the other 7 classes,
+    but within the isolated 4-class sub-space (BPSK, QPSK, 8PSK, 16QAM), V1 separates
+    the candidate modulations with slightly higher fidelity.
+
+8. RECOMMENDATION FOR 4-CLASS TRANSFER LEARNING
+------------------------------------------------------------------------------
+  Recommended Checkpoint : V1 (backend/models/best_model.pt)
+  Recommended Architecture: v1 (ModulationCNN_V1)
+  Primary Rationale     : V1 achieves higher overall four-class accuracy (68.02% vs 67.46%, +0.56% pts) and higher macro F1 (69.01% vs 67.36%, +1.65% pts). McNemar's paired test p-value is 1.6384e-01 (not statistically significant).
+  Alternative / Nuance   : While V2 has higher open-world 11-class accuracy, V1's features provide cleaner boundary separation specifically among BPSK, QPSK, 8PSK, and 16QAM. Transfer learning from V1 provides a slightly better initialization.
+==============================================================================

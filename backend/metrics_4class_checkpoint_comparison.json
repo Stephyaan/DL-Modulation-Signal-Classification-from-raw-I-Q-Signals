@@ -1,0 +1,375 @@
+{
+  "split_metadata": {
+    "total_11class_test_samples": 33000,
+    "filtered_4class_test_samples": 12079,
+    "percentage_of_test_set": 36.6030303030303,
+    "samples_per_class": {
+      "BPSK": 2941,
+      "QPSK": 2918,
+      "8PSK": 3121,
+      "16QAM": 3099
+    },
+    "target_11class_indices": {
+      "BPSK": 3,
+      "QPSK": 9,
+      "8PSK": 0,
+      "16QAM": 7
+    },
+    "class_order_4class": [
+      "BPSK",
+      "QPSK",
+      "8PSK",
+      "16QAM"
+    ],
+    "input_tensor_shape": [
+      12079,
+      2,
+      128
+    ]
+  },
+  "models_evaluated": {
+    "v1": {
+      "checkpoint_path": "C:\\Users\\sajip\\Desktop\\ai signal modulation\\backend\\models\\best_model.pt",
+      "architecture": "ModulationCNN_V1 (4-block Conv1D + AvgPool)",
+      "metrics": {
+        "accuracy": 0.6801887573474625,
+        "macro_f1": 0.6900674147130105,
+        "weighted_f1": 0.6898527419499659,
+        "macro_precision": 0.7521459690462118,
+        "macro_recall": 0.6790257934549824,
+        "per_class": {
+          "BPSK": {
+            "class_index": 0,
+            "precision": 0.8795342588446037,
+            "recall": 0.6678000680040802,
+            "f1_score": 0.7591805179744877,
+            "support": 2941,
+            "correct_count": 1964,
+            "class_accuracy": 0.6678000680040802
+          },
+          "QPSK": {
+            "class_index": 1,
+            "precision": 0.6435331230283912,
+            "recall": 0.6291980808773132,
+            "f1_score": 0.6362848726390573,
+            "support": 2918,
+            "correct_count": 1836,
+            "class_accuracy": 0.6291980808773132
+          },
+          "8PSK": {
+            "class_index": 2,
+            "precision": 0.5037080405932864,
+            "recall": 0.8269785325216277,
+            "f1_score": 0.6260764099454214,
+            "support": 3121,
+            "correct_count": 2581,
+            "class_accuracy": 0.8269785325216277
+          },
+          "16QAM": {
+            "class_index": 3,
+            "precision": 0.9818084537185661,
+            "recall": 0.5921264924169087,
+            "f1_score": 0.7387278582930757,
+            "support": 3099,
+            "correct_count": 1835,
+            "class_accuracy": 0.5921264924169087
+          }
+        },
+        "confusion_matrix": [
+          [
+            1964,
+            259,
+            718,
+            0
+          ],
+          [
+            87,
+            1836,
+            981,
+            14
+          ],
+          [
+            94,
+            426,
+            2581,
+            20
+          ],
+          [
+            88,
+            332,
+            844,
+            1835
+          ]
+        ],
+        "class_order": [
+          "BPSK",
+          "QPSK",
+          "8PSK",
+          "16QAM"
+        ]
+      },
+      "top_confusions": [
+        {
+          "true_class": "QPSK",
+          "predicted_class": "8PSK",
+          "count": 981,
+          "percentage_of_true": 33.618917066483895
+        },
+        {
+          "true_class": "16QAM",
+          "predicted_class": "8PSK",
+          "count": 844,
+          "percentage_of_true": 27.234591803807678
+        },
+        {
+          "true_class": "BPSK",
+          "predicted_class": "8PSK",
+          "count": 718,
+          "percentage_of_true": 24.413464807888474
+        },
+        {
+          "true_class": "8PSK",
+          "predicted_class": "QPSK",
+          "count": 426,
+          "percentage_of_true": 13.649471323293817
+        },
+        {
+          "true_class": "16QAM",
+          "predicted_class": "QPSK",
+          "count": 332,
+          "percentage_of_true": 10.713133268796387
+        },
+        {
+          "true_class": "BPSK",
+          "predicted_class": "QPSK",
+          "count": 259,
+          "percentage_of_true": 8.806528391703502
+        },
+        {
+          "true_class": "8PSK",
+          "predicted_class": "BPSK",
+          "count": 94,
+          "percentage_of_true": 3.011855174623518
+        },
+        {
+          "true_class": "16QAM",
+          "predicted_class": "BPSK",
+          "count": 88,
+          "percentage_of_true": 2.839625685705066
+        },
+        {
+          "true_class": "QPSK",
+          "predicted_class": "BPSK",
+          "count": 87,
+          "percentage_of_true": 2.9814941740918437
+        },
+        {
+          "true_class": "8PSK",
+          "predicted_class": "16QAM",
+          "count": 20,
+          "percentage_of_true": 0.6408202499198975
+        },
+        {
+          "true_class": "QPSK",
+          "predicted_class": "16QAM",
+          "count": 14,
+          "percentage_of_true": 0.47978067169294036
+        }
+      ]
+    },
+    "v2": {
+      "checkpoint_path": "C:\\Users\\sajip\\Desktop\\ai signal modulation\\backend\\models\\best_model_v2.pt",
+      "architecture": "ModulationCNN_V2 (Stem + 5 ResBlocks + DualPool)",
+      "metrics": {
+        "accuracy": 0.6745591522477026,
+        "macro_f1": 0.6735953186844255,
+        "weighted_f1": 0.6736495261381396,
+        "macro_precision": 0.6736550657124509,
+        "macro_recall": 0.6745446638956156,
+        "per_class": {
+          "BPSK": {
+            "class_index": 0,
+            "precision": 0.6794952681388012,
+            "recall": 0.7324039442366542,
+            "f1_score": 0.7049582719685813,
+            "support": 2941,
+            "correct_count": 2154,
+            "class_accuracy": 0.7324039442366542
+          },
+          "QPSK": {
+            "class_index": 1,
+            "precision": 0.6599413059427733,
+            "recall": 0.6165181631254284,
+            "f1_score": 0.6374911410347271,
+            "support": 2918,
+            "correct_count": 1799,
+            "class_accuracy": 0.6165181631254284
+          },
+          "8PSK": {
+            "class_index": 2,
+            "precision": 0.6428808496515102,
+            "recall": 0.6206344120474206,
+            "f1_score": 0.6315617867623085,
+            "support": 3121,
+            "correct_count": 1937,
+            "class_accuracy": 0.6206344120474206
+          },
+          "16QAM": {
+            "class_index": 3,
+            "precision": 0.7123028391167192,
+            "recall": 0.728622136172959,
+            "f1_score": 0.7203700749720848,
+            "support": 3099,
+            "correct_count": 2258,
+            "class_accuracy": 0.728622136172959
+          }
+        },
+        "confusion_matrix": [
+          [
+            2154,
+            255,
+            311,
+            221
+          ],
+          [
+            364,
+            1799,
+            430,
+            325
+          ],
+          [
+            395,
+            423,
+            1937,
+            366
+          ],
+          [
+            257,
+            249,
+            335,
+            2258
+          ]
+        ],
+        "class_order": [
+          "BPSK",
+          "QPSK",
+          "8PSK",
+          "16QAM"
+        ]
+      },
+      "top_confusions": [
+        {
+          "true_class": "QPSK",
+          "predicted_class": "8PSK",
+          "count": 430,
+          "percentage_of_true": 14.736120630568884
+        },
+        {
+          "true_class": "8PSK",
+          "predicted_class": "QPSK",
+          "count": 423,
+          "percentage_of_true": 13.55334828580583
+        },
+        {
+          "true_class": "8PSK",
+          "predicted_class": "BPSK",
+          "count": 395,
+          "percentage_of_true": 12.656199935917975
+        },
+        {
+          "true_class": "8PSK",
+          "predicted_class": "16QAM",
+          "count": 366,
+          "percentage_of_true": 11.727010573534123
+        },
+        {
+          "true_class": "QPSK",
+          "predicted_class": "BPSK",
+          "count": 364,
+          "percentage_of_true": 12.47429746401645
+        },
+        {
+          "true_class": "16QAM",
+          "predicted_class": "8PSK",
+          "count": 335,
+          "percentage_of_true": 10.809938689899967
+        },
+        {
+          "true_class": "QPSK",
+          "predicted_class": "16QAM",
+          "count": 325,
+          "percentage_of_true": 11.13776559287183
+        },
+        {
+          "true_class": "BPSK",
+          "predicted_class": "8PSK",
+          "count": 311,
+          "percentage_of_true": 10.574634478068685
+        },
+        {
+          "true_class": "16QAM",
+          "predicted_class": "BPSK",
+          "count": 257,
+          "percentage_of_true": 8.292997741206841
+        },
+        {
+          "true_class": "BPSK",
+          "predicted_class": "QPSK",
+          "count": 255,
+          "percentage_of_true": 8.670520231213873
+        },
+        {
+          "true_class": "16QAM",
+          "predicted_class": "QPSK",
+          "count": 249,
+          "percentage_of_true": 8.03484995159729
+        },
+        {
+          "true_class": "BPSK",
+          "predicted_class": "16QAM",
+          "count": 221,
+          "percentage_of_true": 7.514450867052023
+        }
+      ]
+    }
+  },
+  "comparison_summary": {
+    "accuracy_difference_percentage_points": 0.562960509975996,
+    "macro_f1_difference_percentage_points": 1.6472096028585015,
+    "weighted_f1_difference_percentage_points": 1.6203215811826377,
+    "higher_accuracy_model": "V1",
+    "higher_macro_f1_model": "V1"
+  },
+  "mcnemar_paired_test": {
+    "contingency_table": {
+      "both_V1_and_V2_correct": 7024,
+      "only_V1_correct": 1192,
+      "only_V2_correct": 1124,
+      "both_incorrect": 2739,
+      "total_discordant_samples": 2316
+    },
+    "mcnemar_statistic": 1.9382556131260795,
+    "p_value": 0.1638438375465392,
+    "statistically_significant_at_05": false,
+    "interpretation": "The difference is NOT statistically significant (p = 0.1638 >= 0.05); the models perform with comparable accuracy on these samples."
+  },
+  "unrestricted_11class_context": {
+    "v1_accuracy": 0.47296961669012333,
+    "v2_accuracy": 0.5637883930788973,
+    "v1_predicted_outside_4class_count": 5583,
+    "v2_predicted_outside_4class_count": 3829,
+    "description": "Accuracy when taking top-1 over all 11 classes for the 4-class test samples"
+  },
+  "recommendation": {
+    "recommended_checkpoint": "V1 (backend/models/best_model.pt)",
+    "recommended_architecture": "v1 (ModulationCNN_V1)",
+    "rationale": "V1 achieves higher overall four-class accuracy (68.02% vs 67.46%, +0.56% pts) and higher macro F1 (69.01% vs 67.36%, +1.65% pts). McNemar's paired test p-value is 1.6384e-01 (not statistically significant).",
+    "nuance": "While V2 has higher open-world 11-class accuracy, V1's features provide cleaner boundary separation specifically among BPSK, QPSK, 8PSK, and 16QAM. Transfer learning from V1 provides a slightly better initialization.",
+    "v1_accuracy": 0.6801887573474625,
+    "v2_accuracy": 0.6745591522477026,
+    "v1_macro_f1": 0.6900674147130105,
+    "v2_macro_f1": 0.6735953186844255,
+    "accuracy_difference_percentage_points": 0.562960509975996,
+    "macro_f1_difference_percentage_points": 1.6472096028585015
+  }
+}

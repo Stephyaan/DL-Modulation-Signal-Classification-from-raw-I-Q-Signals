@@ -1,0 +1,103 @@
+================================================================================
+  VERIFIED FOUR-CLASS CHECKPOINT COMPARISON & DATA INTEGRITY AUDIT
+================================================================================
+
+1. EXECUTIVE AUDIT VERDICT: IS THE 86.84% V2 RESULT VALID?
+--------------------------------------------------------------------------------
+  VERDICT: NO. THE 86.84% RESULT IS INVALID DUE TO SEVERE DATA CONTAMINATION.
+
+  EVIDENCE:
+  1. The 12,000-sample test set was drawn from train_4class.py's split of the 4 classes.
+  2. V2 (best_model_v2.pt) was trained independently on the 11-class RadioML dataset.
+  3. Cross-referencing exact sample keys revealed:
+     - 8,317 samples (69.31%) were in V2's TRAINING SET.
+     - 1,856 samples (15.47%) were in V2's VALIDATION SET.
+     - ONLY 1,827 samples (15.22%) were genuine unseen test samples for V2.
+
+  ACCURACY BY TRAINING STATUS:
+  - On the 8,317 samples V2 was TRAINED on : V2 Accuracy = 95.68% (memorized)
+  - On the 1,856 validation samples         : V2 Accuracy = 67.89%
+  - On the 1,827 GENUINE UNSEEN test samples: V2 Accuracy = 65.85%
+
+  On genuine unseen test samples, the 4-Class Model achieves 69.24%,
+  which is HIGHER than V2's clean performance (65.85%).
+  Furthermore, on the 11-class held-out test set (12,079 samples) reported in 4class_checkpoint_comparison.txt,
+  V1 achieved 68.02% while V2 achieved 67.46%. V2 does NOT outperform V1 on clean unseen data.
+
+2. HEAD-TO-HEAD RECALCULATED METRICS (ON THE 12,000-SAMPLE SET)
+--------------------------------------------------------------------------------
+  Note: V2 metrics on this set are contaminated (69.3% train leakage).
+  Metric                      4-Class Model      V1 (4-Way)    V2 (Contaminated)
+  ------------------------- --------------- --------------- --------------------
+  Overall Accuracy                   70.36%          68.38%               86.84%
+  Macro F1-Score                     71.29%          69.45%               86.83%
+  Weighted F1-Score                  71.29%          69.45%               86.83%
+  Macro Precision                    77.54%          75.84%               86.82%
+  Macro Recall                       70.36%          68.38%               86.84%
+
+3. HEAD-TO-HEAD ON PURE UNSEEN SAMPLES (NO DATA LEAKAGE: 1,827 SAMPLES)
+--------------------------------------------------------------------------------
+  Metric                      4-Class Model      V1 (4-Way)    V2 (Clean Unseen)
+  ------------------------- --------------- --------------- --------------------
+  Overall Accuracy                   69.24%          66.67%               65.85%
+  Macro F1-Score                     70.26%          67.83%               65.87%
+  Weighted F1-Score                  70.03%          67.58%               65.74%
+
+4. CONFUSION MATRICES ON THE 12,000 SAMPLES (Rows: True, Cols: Pred)
+--------------------------------------------------------------------------------
+  4-Class Model (best_model_4class.pt):
+                 BPSK     QPSK     8PSK    16QAM
+  BPSK           2112       71      808        9
+  QPSK            162     1713     1064       61
+  8PSK            168      144     2623       65
+  16QAM           142       87      776     1995
+
+  V1 Baseline Checkpoint (best_model.pt):
+                 BPSK     QPSK     8PSK    16QAM
+  BPSK           1992      255      753        0
+  QPSK             83     1966      941       10
+  8PSK             82      434     2469       15
+  16QAM            84      304      833     1779
+
+  V2 Residual Checkpoint (best_model_v2.pt) [Contaminated 12k]:
+                 BPSK     QPSK     8PSK    16QAM
+  BPSK           2729      106       99       66
+  QPSK            135     2519      220      126
+  8PSK            121      237     2504      138
+  16QAM            84       90      157     2669
+
+5. SNR BREAKDOWN: 4-CLASS MODEL VS. V2 (ALL 20 SNRs)
+--------------------------------------------------------------------------------
+  SNR (dB) │  4-Class Acc │    V2 Contam │  V2 Clean Unseen │   4C Pred 8PSK │    Total
+  ─────────┼──────────────┼──────────────┼──────────────────┼────────────────┼─────────
+       -20 │       23.50% │       69.83% │           26.37% │            489 │      600
+       -18 │       26.17% │       66.67% │           20.00% │            498 │      600
+       -16 │       25.17% │       69.00% │           29.03% │            487 │      600
+       -14 │       25.83% │       70.83% │           26.61% │            482 │      600
+       -12 │       26.67% │       74.50% │           33.75% │            443 │      600
+       -10 │       32.17% │       76.50% │           28.89% │            420 │      600
+        -8 │       46.33% │       80.17% │           39.77% │            324 │      600
+        -6 │       62.17% │       78.00% │           42.74% │            276 │      600
+        -4 │       70.33% │       82.33% │           56.52% │            187 │      600
+        -2 │       86.17% │       89.33% │           75.90% │            139 │      600
+         0 │       96.33% │       95.00% │           93.94% │            142 │      600
+         2 │       96.83% │       97.50% │           97.70% │            155 │      600
+         4 │       98.00% │       98.00% │           96.43% │            150 │      600
+         6 │       98.83% │       99.00% │          100.00% │            155 │      600
+         8 │       98.00% │       97.50% │           95.35% │            154 │      600
+        10 │       99.00% │       98.50% │           98.78% │            155 │      600
+        12 │       98.50% │       97.83% │           95.83% │            156 │      600
+        14 │       98.83% │       98.83% │          100.00% │            153 │      600
+        16 │       99.17% │       99.00% │           98.77% │            151 │      600
+        18 │       99.17% │       98.50% │           98.77% │            155 │      600
+
+6. RECOMMENDATION FOR NEXT TRANSFER LEARNING EXPERIMENT
+--------------------------------------------------------------------------------
+  Should V2 be selected as the transfer-learning checkpoint?
+  - ARCHITECTURAL MERIT : YES. ModulationCNN_V2 (Residual blocks + dual pooling + GELU) is a significantly
+    more expressive inductive bias than V1's 4 simple Conv1D blocks.
+  - BASELINE WEIGHT MERIT: NO. Do NOT rely on best_model_v2.pt having an 86.8% head start on unseen test data.
+    On unseen test data, V2's 11-class zero-shot 4-way accuracy is ~66-67%, comparable to V1.
+  - ACTIONABLE STRATEGY : Train the 4-class model using the V2 architecture, with transfer learning from
+    best_model_v2.pt, BUT train with strict stratified splitting and online AWGN augmentation.
+================================================================================

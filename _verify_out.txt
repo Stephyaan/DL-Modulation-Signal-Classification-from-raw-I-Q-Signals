@@ -1,0 +1,34 @@
+﻿=== 1. Syntax/Import Checks ===
+[PASS] Syntax OK: backend/train.py
+[PASS] Syntax OK: backend/data/radioml_loader.py
+[PASS] Imports OK
+
+=== 2. PyTorch Scheduler Fix ===
+[PASS] ReduceLROnPlateau constructed correctly without verbose error
+
+=== 3. RadioML Dataset Mapping ===
+[INFO] Loading RadioML dataset from D:\ai signal modulation\backend\data\radioml\RML2016.10a_dict.pkl...
+[INFO] Dataset loaded successfully
+[INFO] Total samples: 220
+[INFO] Available SNRs: [-20, -18, -16, -14, -12, -10, -8, -6, -4, -2, 0, 2, 4, 6, 8, 10, 12, 14, 16, 18]
+[PASS] RadioML pickle loaded
+[PASS] Dataset keys found: 220
+[INFO] Extracted 220000 samples from 11 classes
+[PASS] extract_signals returned all 11 configured classes
+[PASS] Resulting labels exactly in range 0..10 (found 0..10)
+[PASS] None of the 11 classes produces zero samples
+  - BPSK: 20000 samples
+  - QPSK: 20000 samples
+  - 8PSK: 20000 samples
+  - BFSK: 20000 samples
+  - CPFSK: 20000 samples
+  - PAM4: 20000 samples
+  - 16QAM: 20000 samples
+  - 64QAM: 20000 samples
+  - GFSK: 20000 samples
+  - AM-SSB-SC: 20000 samples
+  - AM-DSB-WC: 20000 samples
+
+========================================
+RESULTS: 9 passed, 0 failed
+========================================

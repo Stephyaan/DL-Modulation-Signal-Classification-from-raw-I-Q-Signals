@@ -1,0 +1,42 @@
+{
+  "dataset_mods": [
+    "8PSK",
+    "AM-DSB",
+    "AM-SSB",
+    "BPSK",
+    "CPFSK",
+    "GFSK",
+    "PAM4",
+    "QAM16",
+    "QAM64",
+    "QPSK",
+    "WBFM"
+  ],
+  "config_mods": [
+    "BPSK",
+    "QPSK",
+    "8PSK",
+    "BFSK",
+    "CPFSK",
+    "PAM4",
+    "16QAM",
+    "64QAM",
+    "GFSK",
+    "AM-SSB-SC",
+    "AM-DSB-WC"
+  ],
+  "in_config_but_not_dataset": [
+    "BFSK",
+    "16QAM",
+    "64QAM",
+    "AM-SSB-SC",
+    "AM-DSB-WC"
+  ],
+  "in_dataset_but_not_config": [
+    "AM-DSB",
+    "AM-SSB",
+    "QAM16",
+    "QAM64",
+    "WBFM"
+  ]
+}

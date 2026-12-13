@@ -1,0 +1,1348 @@
+{
+  "model_under_test": "backend/models/best_model_4class.pt",
+  "overall_metrics": {
+    "accuracy": 0.7035833333333333,
+    "macro_f1": 0.7129099036194609,
+    "low_snr_accuracy_below_0dB": 0.4245,
+    "high_snr_accuracy_0dB_plus": 0.9826666666666667,
+    "confusion_matrix": [
+      [
+        2112,
+        71,
+        808,
+        9
+      ],
+      [
+        162,
+        1713,
+        1064,
+        61
+      ],
+      [
+        168,
+        144,
+        2623,
+        65
+      ],
+      [
+        142,
+        87,
+        776,
+        1995
+      ]
+    ]
+  },
+  "error_breakdown": {
+    "total_bpsk_to_8psk": 808,
+    "bpsk_to_8psk_low_snr": 797,
+    "bpsk_to_8psk_high_snr": 11,
+    "total_qpsk_to_8psk": 1064,
+    "qpsk_to_8psk_low_snr": 1046,
+    "qpsk_to_8psk_high_snr": 18,
+    "total_16qam_to_8psk": 776,
+    "16qam_to_8psk_low_snr": 744,
+    "16qam_to_8psk_high_snr": 32,
+    "total_8psk_predictions": 5271,
+    "8psk_predictions_low_snr": 3745,
+    "8psk_predictions_high_snr": 1526
+  },
+  "training_dynamics": {
+    "total_epochs": 30,
+    "min_val_loss_epoch": 6,
+    "min_val_loss_value": 0.5770877563556035,
+    "best_val_acc_epoch": 11,
+    "best_val_acc_value": 0.71175,
+    "val_loss_at_best_epoch": 0.578788467725118,
+    "final_val_loss": 0.5987622968355815,
+    "val_loss_increase_after_best": 0.019973829110463415,
+    "checkpoint_metric": "validation_accuracy",
+    "overfitting_diagnosis": "Mild overfitting / loss divergence occurred after epoch 11. Train loss dropped from 0.5766 to 0.5357, while validation loss drifted upwards from 0.5788 to 0.5988. Because checkpointing selected epoch 11 (the peak of validation accuracy and within 0.0017 of min val loss), the saved model was not severely overfitted, but further training beyond epoch 11 was unproductive."
+  },
+  "model_comparison": {
+    "model_4class": {
+      "name": "Trained 4-Class Model (best_model_4class.pt)",
+      "accuracy": 0.7035833333333333,
+      "macro_f1": 0.7129099036194609,
+      "high_snr_acc": 0.9826666666666667,
+      "low_snr_acc": 0.4245,
+      "total_8psk_pred": 5271,
+      "qpsk_to_8psk_errors": 1064,
+      "bpsk_to_8psk_errors": 808,
+      "16qam_to_8psk_errors": 776
+    },
+    "v1_checkpoint": {
+      "name": "V1 Checkpoint 4-Way Restr. (best_model.pt)",
+      "accuracy": 0.6838333333333333,
+      "macro_f1": 0.6945485288883515,
+      "total_8psk_pred": 4996
+    },
+    "v2_checkpoint": {
+      "name": "V2 Checkpoint 4-Way Restr. (best_model_v2.pt)",
+      "accuracy": 0.8684166666666666,
+      "macro_f1": 0.8682589427102715,
+      "total_8psk_pred": 2980
+    }
+  },
+  "snr_breakdown": {
+    "-20": {
+      "accuracy": 0.235,
+      "macro_f1": 0.14790589508040125,
+      "confusion_matrix": [
+        [
+          14,
+          10,
+          126,
+          0
+        ],
+        [
+          16,
+          9,
+          124,
+          1
+        ],
+        [
+          19,
+          13,
+          118,
+          0
+        ],
+        [
+          18,
+          11,
+          121,
+          0
+        ]
+      ],
+      "per_class_metrics": {
+        "BPSK": {
+          "precision": 0.208955223880597,
+          "recall": 0.09333333333333334,
+          "f1_score": 0.12903225806451613,
+          "support": 150
+        },
+        "QPSK": {
+          "precision": 0.20930232558139536,
+          "recall": 0.06,
+          "f1_score": 0.09326424870466322,
+          "support": 150
+        },
+        "8PSK": {
+          "precision": 0.24130879345603273,
+          "recall": 0.7866666666666666,
+          "f1_score": 0.36932707355242567,
+          "support": 150
+        },
+        "16QAM": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "support": 150
+        }
+      },
+      "errors": {
+        "bpsk_to_8psk": 126,
+        "qpsk_to_8psk": 124,
+        "16qam_to_8psk": 121,
+        "total_8psk_predicted": 489,
+        "total_samples": 600
+      }
+    },
+    "-18": {
+      "accuracy": 0.26166666666666666,
+      "macro_f1": 0.17195674436207398,
+      "confusion_matrix": [
+        [
+          23,
+          13,
+          113,
+          1
+        ],
+        [
+          11,
+          8,
+          131,
+          0
+        ],
+        [
+          17,
+          7,
+          126,
+          0
+        ],
+        [
+          16,
+          6,
+          128,
+          0
+        ]
+      ],
+      "per_class_metrics": {
+        "BPSK": {
+          "precision": 0.34328358208955223,
+          "recall": 0.15333333333333332,
+          "f1_score": 0.2119815668202765,
+          "support": 150
+        },
+        "QPSK": {
+          "precision": 0.23529411764705882,
+          "recall": 0.05333333333333334,
+          "f1_score": 0.08695652173913045,
+          "support": 150
+        },
+        "8PSK": {
+          "precision": 0.25301204819277107,
+          "recall": 0.84,
+          "f1_score": 0.3888888888888889,
+          "support": 150
+        },
+        "16QAM": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "support": 150
+        }
+      },
+      "errors": {
+        "bpsk_to_8psk": 113,
+        "qpsk_to_8psk": 131,
+        "16qam_to_8psk": 128,
+        "total_8psk_predicted": 498,
+        "total_samples": 600
+      }
+    },
+    "-16": {
+      "accuracy": 0.25166666666666665,
+      "macro_f1": 0.1602388233116497,
+      "confusion_matrix": [
+        [
+          23,
+          8,
+          119,
+          0
+        ],
+        [
+          17,
+          4,
+          129,
+          0
+        ],
+        [
+          18,
+          9,
+          123,
+          0
+        ],
+        [
+          26,
+          7,
+          116,
+          1
+        ]
+      ],
+      "per_class_metrics": {
+        "BPSK": {
+          "precision": 0.27380952380952384,
+          "recall": 0.15333333333333332,
+          "f1_score": 0.19658119658119658,
+          "support": 150
+        },
+        "QPSK": {
+          "precision": 0.14285714285714285,
+          "recall": 0.02666666666666667,
+          "f1_score": 0.0449438202247191,
+          "support": 150
+        },
+        "8PSK": {
+          "precision": 0.25256673511293637,
+          "recall": 0.82,
+          "f1_score": 0.38618524332810045,
+          "support": 150
+        },
+        "16QAM": {
+          "precision": 1.0,
+          "recall": 0.006666666666666667,
+          "f1_score": 0.013245033112582783,
+          "support": 150
+        }
+      },
+      "errors": {
+        "bpsk_to_8psk": 119,
+        "qpsk_to_8psk": 129,
+        "16qam_to_8psk": 116,
+        "total_8psk_predicted": 487,
+        "total_samples": 600
+      }
+    },
+    "-14": {
+      "accuracy": 0.25833333333333336,
+      "macro_f1": 0.16989032606121215,
+      "confusion_matrix": [
+        [
+          19,
+          10,
+          121,
+          0
+        ],
+        [
+          15,
+          11,
+          123,
+          1
+        ],
+        [
+          16,
+          9,
+          125,
+          0
+        ],
+        [
+          22,
+          15,
+          113,
+          0
+        ]
+      ],
+      "per_class_metrics": {
+        "BPSK": {
+          "precision": 0.2638888888888889,
+          "recall": 0.12666666666666668,
+          "f1_score": 0.1711711711711712,
+          "support": 150
+        },
+        "QPSK": {
+          "precision": 0.24444444444444444,
+          "recall": 0.07333333333333333,
+          "f1_score": 0.11282051282051282,
+          "support": 150
+        },
+        "8PSK": {
+          "precision": 0.25933609958506226,
+          "recall": 0.8333333333333334,
+          "f1_score": 0.3955696202531646,
+          "support": 150
+        },
+        "16QAM": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "support": 150
+        }
+      },
+      "errors": {
+        "bpsk_to_8psk": 121,
+        "qpsk_to_8psk": 123,
+        "16qam_to_8psk": 113,
+        "total_8psk_predicted": 482,
+        "total_samples": 600
+      }
+    },
+    "-12": {
+      "accuracy": 0.26666666666666666,
+      "macro_f1": 0.19293831324063748,
+      "confusion_matrix": [
+        [
+          30,
+          6,
+          114,
+          0
+        ],
+        [
+          26,
+          3,
+          121,
+          0
+        ],
+        [
+          20,
+          12,
+          118,
+          0
+        ],
+        [
+          37,
+          14,
+          90,
+          9
+        ]
+      ],
+      "per_class_metrics": {
+        "BPSK": {
+          "precision": 0.26548672566371684,
+          "recall": 0.2,
+          "f1_score": 0.22813688212927757,
+          "support": 150
+        },
+        "QPSK": {
+          "precision": 0.08571428571428572,
+          "recall": 0.02,
+          "f1_score": 0.032432432432432434,
+          "support": 150
+        },
+        "8PSK": {
+          "precision": 0.26636568848758463,
+          "recall": 0.7866666666666666,
+          "f1_score": 0.3979763912310286,
+          "support": 150
+        },
+        "16QAM": {
+          "precision": 1.0,
+          "recall": 0.06,
+          "f1_score": 0.11320754716981131,
+          "support": 150
+        }
+      },
+      "errors": {
+        "bpsk_to_8psk": 114,
+        "qpsk_to_8psk": 121,
+        "16qam_to_8psk": 90,
+        "total_8psk_predicted": 443,
+        "total_samples": 600
+      }
+    },
+    "-10": {
+      "accuracy": 0.32166666666666666,
+      "macro_f1": 0.28857603671467597,
+      "confusion_matrix": [
+        [
+          35,
+          11,
+          102,
+          2
+        ],
+        [
+          15,
+          9,
+          126,
+          0
+        ],
+        [
+          26,
+          10,
+          113,
+          1
+        ],
+        [
+          20,
+          15,
+          79,
+          36
+        ]
+      ],
+      "per_class_metrics": {
+        "BPSK": {
+          "precision": 0.3645833333333333,
+          "recall": 0.23333333333333334,
+          "f1_score": 0.2845528455284553,
+          "support": 150
+        },
+        "QPSK": {
+          "precision": 0.2,
+          "recall": 0.06,
+          "f1_score": 0.09230769230769231,
+          "support": 150
+        },
+        "8PSK": {
+          "precision": 0.26904761904761904,
+          "recall": 0.7533333333333333,
+          "f1_score": 0.3964912280701754,
+          "support": 150
+        },
+        "16QAM": {
+          "precision": 0.9230769230769231,
+          "recall": 0.24,
+          "f1_score": 0.38095238095238093,
+          "support": 150
+        }
+      },
+      "errors": {
+        "bpsk_to_8psk": 102,
+        "qpsk_to_8psk": 126,
+        "16qam_to_8psk": 79,
+        "total_8psk_predicted": 420,
+        "total_samples": 600
+      }
+    },
+    "-8": {
+      "accuracy": 0.4633333333333333,
+      "macro_f1": 0.4494357076184791,
+      "confusion_matrix": [
+        [
+          70,
+          9,
+          70,
+          1
+        ],
+        [
+          33,
+          16,
+          94,
+          7
+        ],
+        [
+          30,
+          9,
+          109,
+          2
+        ],
+        [
+          0,
+          16,
+          51,
+          83
+        ]
+      ],
+      "per_class_metrics": {
+        "BPSK": {
+          "precision": 0.5263157894736842,
+          "recall": 0.4666666666666667,
+          "f1_score": 0.4946996466431095,
+          "support": 150
+        },
+        "QPSK": {
+          "precision": 0.32,
+          "recall": 0.10666666666666667,
+          "f1_score": 0.16,
+          "support": 150
+        },
+        "8PSK": {
+          "precision": 0.33641975308641975,
+          "recall": 0.7266666666666667,
+          "f1_score": 0.459915611814346,
+          "support": 150
+        },
+        "16QAM": {
+          "precision": 0.8924731182795699,
+          "recall": 0.5533333333333333,
+          "f1_score": 0.6831275720164609,
+          "support": 150
+        }
+      },
+      "errors": {
+        "bpsk_to_8psk": 70,
+        "qpsk_to_8psk": 94,
+        "16qam_to_8psk": 51,
+        "total_8psk_predicted": 324,
+        "total_samples": 600
+      }
+    },
+    "-6": {
+      "accuracy": 0.6216666666666667,
+      "macro_f1": 0.5782679012677481,
+      "confusion_matrix": [
+        [
+          115,
+          4,
+          27,
+          4
+        ],
+        [
+          19,
+          12,
+          106,
+          13
+        ],
+        [
+          11,
+          10,
+          120,
+          9
+        ],
+        [
+          0,
+          1,
+          23,
+          126
+        ]
+      ],
+      "per_class_metrics": {
+        "BPSK": {
+          "precision": 0.7931034482758621,
+          "recall": 0.7666666666666667,
+          "f1_score": 0.7796610169491527,
+          "support": 150
+        },
+        "QPSK": {
+          "precision": 0.4444444444444444,
+          "recall": 0.08,
+          "f1_score": 0.13559322033898308,
+          "support": 150
+        },
+        "8PSK": {
+          "precision": 0.43478260869565216,
+          "recall": 0.8,
+          "f1_score": 0.5633802816901409,
+          "support": 150
+        },
+        "16QAM": {
+          "precision": 0.8289473684210527,
+          "recall": 0.84,
+          "f1_score": 0.8344370860927153,
+          "support": 150
+        }
+      },
+      "errors": {
+        "bpsk_to_8psk": 27,
+        "qpsk_to_8psk": 106,
+        "16qam_to_8psk": 23,
+        "total_8psk_predicted": 276,
+        "total_samples": 600
+      }
+    },
+    "-4": {
+      "accuracy": 0.7033333333333334,
+      "macro_f1": 0.684033766028455,
+      "confusion_matrix": [
+        [
+          147,
+          0,
+          2,
+          1
+        ],
+        [
+          5,
+          46,
+          68,
+          31
+        ],
+        [
+          7,
+          25,
+          98,
+          20
+        ],
+        [
+          0,
+          0,
+          19,
+          131
+        ]
+      ],
+      "per_class_metrics": {
+        "BPSK": {
+          "precision": 0.9245283018867925,
+          "recall": 0.98,
+          "f1_score": 0.9514563106796116,
+          "support": 150
+        },
+        "QPSK": {
+          "precision": 0.647887323943662,
+          "recall": 0.30666666666666664,
+          "f1_score": 0.416289592760181,
+          "support": 150
+        },
+        "8PSK": {
+          "precision": 0.5240641711229946,
+          "recall": 0.6533333333333333,
+          "f1_score": 0.5816023738872403,
+          "support": 150
+        },
+        "16QAM": {
+          "precision": 0.7158469945355191,
+          "recall": 0.8733333333333333,
+          "f1_score": 0.7867867867867869,
+          "support": 150
+        }
+      },
+      "errors": {
+        "bpsk_to_8psk": 2,
+        "qpsk_to_8psk": 68,
+        "16qam_to_8psk": 19,
+        "total_8psk_predicted": 187,
+        "total_samples": 600
+      }
+    },
+    "-2": {
+      "accuracy": 0.8616666666666667,
+      "macro_f1": 0.8591436293248522,
+      "confusion_matrix": [
+        [
+          147,
+          0,
+          3,
+          0
+        ],
+        [
+          2,
+          116,
+          24,
+          8
+        ],
+        [
+          2,
+          23,
+          108,
+          17
+        ],
+        [
+          0,
+          0,
+          4,
+          146
+        ]
+      ],
+      "per_class_metrics": {
+        "BPSK": {
+          "precision": 0.9735099337748344,
+          "recall": 0.98,
+          "f1_score": 0.9767441860465117,
+          "support": 150
+        },
+        "QPSK": {
+          "precision": 0.8345323741007195,
+          "recall": 0.7733333333333333,
+          "f1_score": 0.8027681660899654,
+          "support": 150
+        },
+        "8PSK": {
+          "precision": 0.7769784172661871,
+          "recall": 0.72,
+          "f1_score": 0.7474048442906575,
+          "support": 150
+        },
+        "16QAM": {
+          "precision": 0.8538011695906432,
+          "recall": 0.9733333333333334,
+          "f1_score": 0.9096573208722741,
+          "support": 150
+        }
+      },
+      "errors": {
+        "bpsk_to_8psk": 3,
+        "qpsk_to_8psk": 24,
+        "16qam_to_8psk": 4,
+        "total_8psk_predicted": 139,
+        "total_samples": 600
+      }
+    },
+    "0": {
+      "accuracy": 0.9633333333333334,
+      "macro_f1": 0.9630824209290242,
+      "confusion_matrix": [
+        [
+          149,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          146,
+          4,
+          0
+        ],
+        [
+          0,
+          7,
+          135,
+          8
+        ],
+        [
+          0,
+          0,
+          2,
+          148
+        ]
+      ],
+      "per_class_metrics": {
+        "BPSK": {
+          "precision": 1.0,
+          "recall": 0.9933333333333333,
+          "f1_score": 0.9966555183946488,
+          "support": 150
+        },
+        "QPSK": {
+          "precision": 0.954248366013072,
+          "recall": 0.9733333333333334,
+          "f1_score": 0.9636963696369638,
+          "support": 150
+        },
+        "8PSK": {
+          "precision": 0.9507042253521126,
+          "recall": 0.9,
+          "f1_score": 0.9246575342465754,
+          "support": 150
+        },
+        "16QAM": {
+          "precision": 0.9487179487179487,
+          "recall": 0.9866666666666667,
+          "f1_score": 0.9673202614379085,
+          "support": 150
+        }
+      },
+      "errors": {
+        "bpsk_to_8psk": 1,
+        "qpsk_to_8psk": 4,
+        "16qam_to_8psk": 2,
+        "total_8psk_predicted": 142,
+        "total_samples": 600
+      }
+    },
+    "2": {
+      "accuracy": 0.9683333333333334,
+      "macro_f1": 0.9685450640618138,
+      "confusion_matrix": [
+        [
+          149,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          146,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          143,
+          7
+        ],
+        [
+          0,
+          0,
+          7,
+          143
+        ]
+      ],
+      "per_class_metrics": {
+        "BPSK": {
+          "precision": 1.0,
+          "recall": 0.9933333333333333,
+          "f1_score": 0.9966555183946488,
+          "support": 150
+        },
+        "QPSK": {
+          "precision": 1.0,
+          "recall": 0.9733333333333334,
+          "f1_score": 0.9864864864864865,
+          "support": 150
+        },
+        "8PSK": {
+          "precision": 0.9225806451612903,
+          "recall": 0.9533333333333334,
+          "f1_score": 0.9377049180327869,
+          "support": 150
+        },
+        "16QAM": {
+          "precision": 0.9533333333333334,
+          "recall": 0.9533333333333334,
+          "f1_score": 0.9533333333333334,
+          "support": 150
+        }
+      },
+      "errors": {
+        "bpsk_to_8psk": 1,
+        "qpsk_to_8psk": 4,
+        "16qam_to_8psk": 7,
+        "total_8psk_predicted": 155,
+        "total_samples": 600
+      }
+    },
+    "4": {
+      "accuracy": 0.98,
+      "macro_f1": 0.9799997036905344,
+      "confusion_matrix": [
+        [
+          149,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          147,
+          3,
+          0
+        ],
+        [
+          2,
+          2,
+          145,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          147
+        ]
+      ],
+      "per_class_metrics": {
+        "BPSK": {
+          "precision": 0.9802631578947368,
+          "recall": 0.9933333333333333,
+          "f1_score": 0.9867549668874172,
+          "support": 150
+        },
+        "QPSK": {
+          "precision": 0.98,
+          "recall": 0.98,
+          "f1_score": 0.98,
+          "support": 150
+        },
+        "8PSK": {
+          "precision": 0.9666666666666667,
+          "recall": 0.9666666666666667,
+          "f1_score": 0.9666666666666667,
+          "support": 150
+        },
+        "16QAM": {
+          "precision": 0.9932432432432432,
+          "recall": 0.98,
+          "f1_score": 0.9865771812080537,
+          "support": 150
+        }
+      },
+      "errors": {
+        "bpsk_to_8psk": 1,
+        "qpsk_to_8psk": 3,
+        "16qam_to_8psk": 1,
+        "total_8psk_predicted": 150,
+        "total_samples": 600
+      }
+    },
+    "6": {
+      "accuracy": 0.9883333333333333,
+      "macro_f1": 0.9883754995705424,
+      "confusion_matrix": [
+        [
+          148,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          150,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          149,
+          0
+        ],
+        [
+          0,
+          0,
+          4,
+          146
+        ]
+      ],
+      "per_class_metrics": {
+        "BPSK": {
+          "precision": 1.0,
+          "recall": 0.9866666666666667,
+          "f1_score": 0.9932885906040269,
+          "support": 150
+        },
+        "QPSK": {
+          "precision": 0.9933774834437086,
+          "recall": 1.0,
+          "f1_score": 0.9966777408637874,
+          "support": 150
+        },
+        "8PSK": {
+          "precision": 0.9612903225806452,
+          "recall": 0.9933333333333333,
+          "f1_score": 0.9770491803278689,
+          "support": 150
+        },
+        "16QAM": {
+          "precision": 1.0,
+          "recall": 0.9733333333333334,
+          "f1_score": 0.9864864864864865,
+          "support": 150
+        }
+      },
+      "errors": {
+        "bpsk_to_8psk": 2,
+        "qpsk_to_8psk": 0,
+        "16qam_to_8psk": 4,
+        "total_8psk_predicted": 155,
+        "total_samples": 600
+      }
+    },
+    "8": {
+      "accuracy": 0.98,
+      "macro_f1": 0.9801084608027782,
+      "confusion_matrix": [
+        [
+          148,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          148,
+          2,
+          0
+        ],
+        [
+          0,
+          4,
+          146,
+          0
+        ],
+        [
+          0,
+          0,
+          4,
+          146
+        ]
+      ],
+      "per_class_metrics": {
+        "BPSK": {
+          "precision": 1.0,
+          "recall": 0.9866666666666667,
+          "f1_score": 0.9932885906040269,
+          "support": 150
+        },
+        "QPSK": {
+          "precision": 0.9736842105263158,
+          "recall": 0.9866666666666667,
+          "f1_score": 0.9801324503311258,
+          "support": 150
+        },
+        "8PSK": {
+          "precision": 0.948051948051948,
+          "recall": 0.9733333333333334,
+          "f1_score": 0.9605263157894737,
+          "support": 150
+        },
+        "16QAM": {
+          "precision": 1.0,
+          "recall": 0.9733333333333334,
+          "f1_score": 0.9864864864864865,
+          "support": 150
+        }
+      },
+      "errors": {
+        "bpsk_to_8psk": 2,
+        "qpsk_to_8psk": 2,
+        "16qam_to_8psk": 4,
+        "total_8psk_predicted": 154,
+        "total_samples": 600
+      }
+    },
+    "10": {
+      "accuracy": 0.99,
+      "macro_f1": 0.9899976660232781,
+      "confusion_matrix": [
+        [
+          150,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          149,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          150,
+          0
+        ],
+        [
+          1,
+          0,
+          4,
+          145
+        ]
+      ],
+      "per_class_metrics": {
+        "BPSK": {
+          "precision": 0.9933774834437086,
+          "recall": 1.0,
+          "f1_score": 0.9966777408637874,
+          "support": 150
+        },
+        "QPSK": {
+          "precision": 1.0,
+          "recall": 0.9933333333333333,
+          "f1_score": 0.9966555183946488,
+          "support": 150
+        },
+        "8PSK": {
+          "precision": 0.967741935483871,
+          "recall": 1.0,
+          "f1_score": 0.9836065573770492,
+          "support": 150
+        },
+        "16QAM": {
+          "precision": 1.0,
+          "recall": 0.9666666666666667,
+          "f1_score": 0.983050847457627,
+          "support": 150
+        }
+      },
+      "errors": {
+        "bpsk_to_8psk": 0,
+        "qpsk_to_8psk": 1,
+        "16qam_to_8psk": 4,
+        "total_8psk_predicted": 155,
+        "total_samples": 600
+      }
+    },
+    "12": {
+      "accuracy": 0.985,
+      "macro_f1": 0.9849959428431869,
+      "confusion_matrix": [
+        [
+          149,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          148,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          150,
+          0
+        ],
+        [
+          1,
+          1,
+          4,
+          144
+        ]
+      ],
+      "per_class_metrics": {
+        "BPSK": {
+          "precision": 0.9867549668874173,
+          "recall": 0.9933333333333333,
+          "f1_score": 0.9900332225913622,
+          "support": 150
+        },
+        "QPSK": {
+          "precision": 0.9932885906040269,
+          "recall": 0.9866666666666667,
+          "f1_score": 0.9899665551839465,
+          "support": 150
+        },
+        "8PSK": {
+          "precision": 0.9615384615384616,
+          "recall": 1.0,
+          "f1_score": 0.9803921568627451,
+          "support": 150
+        },
+        "16QAM": {
+          "precision": 1.0,
+          "recall": 0.96,
+          "f1_score": 0.9795918367346939,
+          "support": 150
+        }
+      },
+      "errors": {
+        "bpsk_to_8psk": 1,
+        "qpsk_to_8psk": 1,
+        "16qam_to_8psk": 4,
+        "total_8psk_predicted": 156,
+        "total_samples": 600
+      }
+    },
+    "14": {
+      "accuracy": 0.9883333333333333,
+      "macro_f1": 0.9883550405724059,
+      "confusion_matrix": [
+        [
+          148,
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          148,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          149,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          148
+        ]
+      ],
+      "per_class_metrics": {
+        "BPSK": {
+          "precision": 0.9866666666666667,
+          "recall": 0.9866666666666667,
+          "f1_score": 0.9866666666666668,
+          "support": 150
+        },
+        "QPSK": {
+          "precision": 0.9932885906040269,
+          "recall": 0.9866666666666667,
+          "f1_score": 0.9899665551839465,
+          "support": 150
+        },
+        "8PSK": {
+          "precision": 0.9738562091503268,
+          "recall": 0.9933333333333333,
+          "f1_score": 0.9834983498349835,
+          "support": 150
+        },
+        "16QAM": {
+          "precision": 1.0,
+          "recall": 0.9866666666666667,
+          "f1_score": 0.9932885906040269,
+          "support": 150
+        }
+      },
+      "errors": {
+        "bpsk_to_8psk": 2,
+        "qpsk_to_8psk": 0,
+        "16qam_to_8psk": 2,
+        "total_8psk_predicted": 153,
+        "total_samples": 600
+      }
+    },
+    "16": {
+      "accuracy": 0.9916666666666667,
+      "macro_f1": 0.9916832409248992,
+      "confusion_matrix": [
+        [
+          149,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          149,
+          1,
+          0
+        ],
+        [
+          0,
+          2,
+          148,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          149
+        ]
+      ],
+      "per_class_metrics": {
+        "BPSK": {
+          "precision": 1.0,
+          "recall": 0.9933333333333333,
+          "f1_score": 0.9966555183946488,
+          "support": 150
+        },
+        "QPSK": {
+          "precision": 0.9867549668874173,
+          "recall": 0.9933333333333333,
+          "f1_score": 0.9900332225913622,
+          "support": 150
+        },
+        "8PSK": {
+          "precision": 0.9801324503311258,
+          "recall": 0.9866666666666667,
+          "f1_score": 0.983388704318937,
+          "support": 150
+        },
+        "16QAM": {
+          "precision": 1.0,
+          "recall": 0.9933333333333333,
+          "f1_score": 0.9966555183946488,
+          "support": 150
+        }
+      },
+      "errors": {
+        "bpsk_to_8psk": 1,
+        "qpsk_to_8psk": 1,
+        "16qam_to_8psk": 1,
+        "total_8psk_predicted": 151,
+        "total_samples": 600
+      }
+    },
+    "18": {
+      "accuracy": 0.9916666666666667,
+      "macro_f1": 0.9916985344700165,
+      "confusion_matrix": [
+        [
+          150,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          148,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          150,
+          0
+        ],
+        [
+          0,
+          0,
+          3,
+          147
+        ]
+      ],
+      "per_class_metrics": {
+        "BPSK": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "support": 150
+        },
+        "QPSK": {
+          "precision": 1.0,
+          "recall": 0.9866666666666667,
+          "f1_score": 0.9932885906040269,
+          "support": 150
+        },
+        "8PSK": {
+          "precision": 0.967741935483871,
+          "recall": 1.0,
+          "f1_score": 0.9836065573770492,
+          "support": 150
+        },
+        "16QAM": {
+          "precision": 1.0,
+          "recall": 0.98,
+          "f1_score": 0.98989898989899,
+          "support": 150
+        }
+      },
+      "errors": {
+        "bpsk_to_8psk": 0,
+        "qpsk_to_8psk": 2,
+        "16qam_to_8psk": 3,
+        "total_8psk_predicted": 155,
+        "total_samples": 600
+      }
+    }
+  }
+}

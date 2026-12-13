@@ -1,0 +1,293 @@
+{
+  "overall_accuracy": 0.5613939393939394,
+  "previously_reported_accuracy": 0.5613939393939394,
+  "accuracy_matches_baseline": true,
+  "total_test_samples": 33000,
+  "class_order": [
+    "8PSK",
+    "AM-DSB",
+    "AM-SSB",
+    "BPSK",
+    "CPFSK",
+    "GFSK",
+    "PAM4",
+    "QAM16",
+    "QAM64",
+    "QPSK",
+    "WBFM"
+  ],
+  "per_class_metrics": {
+    "8PSK": {
+      "class_index": 0,
+      "precision": 0.6790074832611265,
+      "recall": 0.5523870554309516,
+      "f1-score": 0.6091872791519435,
+      "support": 3121,
+      "per_class_accuracy": 0.5523870554309516,
+      "correct_count": 1724
+    },
+    "AM-DSB": {
+      "class_index": 1,
+      "precision": 0.522633744855967,
+      "recall": 0.7301318904294893,
+      "f1-score": 0.609198645598194,
+      "support": 2957,
+      "per_class_accuracy": 0.7301318904294893,
+      "correct_count": 2159
+    },
+    "AM-SSB": {
+      "class_index": 2,
+      "precision": 0.24980737950517934,
+      "recall": 0.9775544388609715,
+      "f1-score": 0.397927178508114,
+      "support": 2985,
+      "per_class_accuracy": 0.9775544388609715,
+      "correct_count": 2918
+    },
+    "BPSK": {
+      "class_index": 3,
+      "precision": 0.8645684310920363,
+      "recall": 0.6164569874192452,
+      "f1-score": 0.7197300516077809,
+      "support": 2941,
+      "per_class_accuracy": 0.6164569874192452,
+      "correct_count": 1813
+    },
+    "CPFSK": {
+      "class_index": 4,
+      "precision": 0.8689876316994961,
+      "recall": 0.6205430160287864,
+      "f1-score": 0.7240458015267176,
+      "support": 3057,
+      "per_class_accuracy": 0.6205430160287864,
+      "correct_count": 1897
+    },
+    "GFSK": {
+      "class_index": 5,
+      "precision": 0.9042654028436019,
+      "recall": 0.6345194546059195,
+      "f1-score": 0.7457494625757279,
+      "support": 3007,
+      "per_class_accuracy": 0.6345194546059195,
+      "correct_count": 1908
+    },
+    "PAM4": {
+      "class_index": 6,
+      "precision": 0.9662426614481409,
+      "recall": 0.6533245120740986,
+      "f1-score": 0.7795539767120584,
+      "support": 3023,
+      "per_class_accuracy": 0.6533245120740986,
+      "correct_count": 1975
+    },
+    "QAM16": {
+      "class_index": 7,
+      "precision": 0.5370866845397676,
+      "recall": 0.19393352694417554,
+      "f1-score": 0.2849691797060218,
+      "support": 3099,
+      "per_class_accuracy": 0.19393352694417554,
+      "correct_count": 601
+    },
+    "QAM64": {
+      "class_index": 8,
+      "precision": 0.5386904761904762,
+      "recall": 0.5036521739130435,
+      "f1-score": 0.5205824195577926,
+      "support": 2875,
+      "per_class_accuracy": 0.5036521739130435,
+      "correct_count": 1448
+    },
+    "QPSK": {
+      "class_index": 9,
+      "precision": 0.860655737704918,
+      "recall": 0.5397532556545579,
+      "f1-score": 0.6634372367312552,
+      "support": 2918,
+      "per_class_accuracy": 0.5397532556545579,
+      "correct_count": 1575
+    },
+    "WBFM": {
+      "class_index": 10,
+      "precision": 0.8788927335640139,
+      "recall": 0.16837918462048393,
+      "f1-score": 0.2826147426981919,
+      "support": 3017,
+      "per_class_accuracy": 0.16837918462048393,
+      "correct_count": 508
+    }
+  },
+  "macro_avg": {
+    "precision": 0.7155307606095204,
+    "recall": 0.5627850450892476,
+    "f1-score": 0.5760905431248907,
+    "support": 33000
+  },
+  "weighted_avg": {
+    "precision": 0.7159313187484075,
+    "recall": 0.5613939393939394,
+    "f1-score": 0.5753949516171237,
+    "support": 33000
+  },
+  "confusion_matrix": {
+    "description": "ROWS = actual classes, COLUMNS = predicted classes",
+    "class_order": [
+      "8PSK",
+      "AM-DSB",
+      "AM-SSB",
+      "BPSK",
+      "CPFSK",
+      "GFSK",
+      "PAM4",
+      "QAM16",
+      "QAM64",
+      "QPSK",
+      "WBFM"
+    ],
+    "matrix": [
+      [
+        1724,
+        24,
+        1144,
+        20,
+        69,
+        11,
+        1,
+        14,
+        6,
+        107,
+        1
+      ],
+      [
+        0,
+        2159,
+        747,
+        0,
+        2,
+        24,
+        0,
+        0,
+        0,
+        0,
+        25
+      ],
+      [
+        1,
+        54,
+        2918,
+        3,
+        0,
+        8,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        13,
+        23,
+        1017,
+        1813,
+        7,
+        8,
+        53,
+        0,
+        0,
+        7,
+        0
+      ],
+      [
+        15,
+        29,
+        1063,
+        5,
+        1897,
+        40,
+        1,
+        1,
+        0,
+        5,
+        1
+      ],
+      [
+        2,
+        109,
+        934,
+        1,
+        12,
+        1908,
+        1,
+        0,
+        0,
+        0,
+        40
+      ],
+      [
+        6,
+        27,
+        808,
+        184,
+        8,
+        8,
+        1975,
+        1,
+        1,
+        5,
+        0
+      ],
+      [
+        330,
+        8,
+        760,
+        29,
+        58,
+        9,
+        5,
+        601,
+        1231,
+        67,
+        1
+      ],
+      [
+        292,
+        14,
+        481,
+        13,
+        59,
+        8,
+        6,
+        491,
+        1448,
+        62,
+        1
+      ],
+      [
+        156,
+        27,
+        1028,
+        29,
+        68,
+        19,
+        2,
+        11,
+        2,
+        1575,
+        1
+      ],
+      [
+        0,
+        1657,
+        781,
+        0,
+        3,
+        67,
+        0,
+        0,
+        0,
+        1,
+        508
+      ]
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+=== Dataset modulation names ===
+'8PSK'
+'AM-DSB'
+'AM-SSB'
+'BPSK'
+'CPFSK'
+'GFSK'
+'PAM4'
+'QAM16'
+'QAM64'
+'QPSK'
+'WBFM'
+
+=== Config MODULATION_CLASSES ===
+'BPSK'
+'QPSK'
+'8PSK'
+'BFSK'
+'CPFSK'
+'PAM4'
+'16QAM'
+'64QAM'
+'GFSK'
+'AM-SSB-SC'
+'AM-DSB-WC'
+
+=== Comparison ===
+In config but NOT in dataset: ['BFSK', '16QAM', '64QAM', 'AM-SSB-SC', 'AM-DSB-WC']
+In dataset but NOT in config: ['AM-DSB', 'AM-SSB', 'QAM16', 'QAM64', 'WBFM']

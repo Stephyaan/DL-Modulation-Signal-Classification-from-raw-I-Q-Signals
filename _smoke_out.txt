@@ -1,0 +1,55 @@
+
+============================================================
+ 1. Module Imports
+============================================================
+[PASS] torch 2.14.0+cpu
+[PASS] numpy 2.5.3
+[PASS] scikit-learn 1.9.1
+[PASS] scipy 1.18.1
+[PASS] librosa 1.0.0
+[PASS] config.label_config ? 11 classes
+[PASS] config.preprocessing_config ? TARGET_LENGTH=128, WINDOW_OVERLAP=0.5
+[PASS] models.cnn_classifier ? ModulationCNN imported
+[PASS] data.preprocessor ? SignalPreprocessor imported
+[PASS] data.radioml_loader ? RadioMLLoader imported
+
+============================================================
+ 2. RadioML Dataset
+============================================================
+[PASS] Dataset file exists (611 MB)
+[PASS] Dataset opened ? 220 (mod, snr) combinations
+[PASS] Modulations in dataset: ['8PSK', 'AM-DSB', 'AM-SSB', 'BPSK', 'CPFSK', 'GFSK', 'PAM4', 'QAM16', 'QAM64', 'QPSK', 'WBFM']
+[PASS] SNR range: -20 dB to 18 dB (20 levels)
+
+============================================================
+ 3. Label Alignment
+============================================================
+[FAIL] Classes in config but NOT in dataset: ['BFSK', '16QAM', '64QAM', 'AM-SSB-SC', 'AM-DSB-WC']
+[PASS] Extra classes in dataset (will be ignored): ['AM-DSB', 'AM-SSB', 'QAM16', 'QAM64', 'WBFM']
+[PASS] Sample shape for ('BPSK', -20): (2, 128)  (expect (2, 128))
+[PASS] Sample shape (2, 128) confirmed ? matches expected RadioML format
+
+============================================================
+ 4. Preprocessor on Real RadioML Sample
+============================================================
+[PASS] preprocess_iq output shape: (1, 2, 128)  (expect (N, 2, 128))
+[PASS] Window shape correct: (N, 2, 128)
+[PASS] estimate_snr returned: -41.13 dB
+
+============================================================
+ 5. CNN Model Forward Pass
+============================================================
+[PASS] ModulationCNN(num_classes=11) initialized
+[PASS] Forward pass output shape: torch.Size([1, 11])  (expect (1, 11))
+[PASS] Output shape (1, 11) confirmed ? matches NUM_CLASSES
+
+============================================================
+ 6. RadioMLLoader Class Configuration
+============================================================
+[PASS] RadioMLLoader constructed with 11 classes
+[PASS] loader.classes == MODULATION_CLASSES (exact match)
+
+============================================================
+ SUMMARY: 25 passed  |  1 failed
+============================================================
+  FAIL: Classes in config but NOT in dataset: ['BFSK', '16QAM', '64QAM', 'AM-SSB-SC', 'AM-DSB-WC']

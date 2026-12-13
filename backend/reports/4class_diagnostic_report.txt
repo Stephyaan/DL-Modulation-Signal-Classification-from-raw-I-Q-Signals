@@ -1,0 +1,62 @@
+================================================================================
+  FOUR-CLASS MODEL DIAGNOSTIC & SNR BREAKDOWN REPORT
+  Model Checkpoint: backend/models/best_model_4class.pt
+================================================================================
+
+1. EXECUTIVE SUMMARY & CORE ROOT CAUSE FINDING
+--------------------------------------------------------------------------------
+  Overall Test Accuracy : 70.36% (8,443 / 12,000 correct)
+  Macro F1-Score        : 71.29%
+  High-SNR Acc (>= 0 dB): 98.27% (5,892 / 6,000 correct)
+  Low-SNR Acc (< 0 dB)  : 42.45% (2,551 / 6,000 correct)
+
+  CRITICAL FINDING ON THE 8PSK BIAS:
+  The excessive prediction of 8PSK is OVERWHELMINGLY A LOW-SNR ARTIFACT.
+  - At low SNR (< 0 dB) : 8PSK is predicted 3,745 times out of 6,000 samples (62.4% rate; true 8PSK is 1,500 samples).
+  - At high SNR (>= 0 dB): 8PSK is predicted 1,526 times out of 6,000 samples (25.4% rate; exactly matched to 1,500 true samples).
+
+  ERROR CONCENTRATION (< 0 dB vs >= 0 dB):
+  - BPSK  -> 8PSK errors: 797 at < 0 dB (98.6%) vs. only 11 at >= 0 dB (1.4%)
+  - QPSK  -> 8PSK errors: 1,046 at < 0 dB (98.3%) vs. only 18 at >= 0 dB (1.7%)
+  - 16QAM -> 8PSK errors: 744 at < 0 dB (95.9%) vs. only 32 at >= 0 dB (4.1%)
+
+2. DETAILED PERFORMANCE BY SNR LEVEL (-20 dB to +18 dB)
+--------------------------------------------------------------------------------
+  SNR (dB) │  Acc (%) │ Macro F1 │  B->8PSK │  Q->8PSK │  16Q->8PSK │  Pred 8PSK │  Total
+  ─────────┼──────────┼──────────┼──────────┼──────────┼────────────┼────────────┼───────
+       -20 │    23.50 │    14.79 │      126 │      124 │        121 │        489 │    600
+       -18 │    26.17 │    17.20 │      113 │      131 │        128 │        498 │    600
+       -16 │    25.17 │    16.02 │      119 │      129 │        116 │        487 │    600
+       -14 │    25.83 │    16.99 │      121 │      123 │        113 │        482 │    600
+       -12 │    26.67 │    19.29 │      114 │      121 │         90 │        443 │    600
+       -10 │    32.17 │    28.86 │      102 │      126 │         79 │        420 │    600
+        -8 │    46.33 │    44.94 │       70 │       94 │         51 │        324 │    600
+        -6 │    62.17 │    57.83 │       27 │      106 │         23 │        276 │    600
+        -4 │    70.33 │    68.40 │        2 │       68 │         19 │        187 │    600
+        -2 │    86.17 │    85.91 │        3 │       24 │          4 │        139 │    600
+         0 │    96.33 │    96.31 │        1 │        4 │          2 │        142 │    600
+         2 │    96.83 │    96.85 │        1 │        4 │          7 │        155 │    600
+         4 │    98.00 │    98.00 │        1 │        3 │          1 │        150 │    600
+         6 │    98.83 │    98.84 │        2 │        0 │          4 │        155 │    600
+         8 │    98.00 │    98.01 │        2 │        2 │          4 │        154 │    600
+        10 │    99.00 │    99.00 │        0 │        1 │          4 │        155 │    600
+        12 │    98.50 │    98.50 │        1 │        1 │          4 │        156 │    600
+        14 │    98.83 │    98.84 │        2 │        0 │          2 │        153 │    600
+        16 │    99.17 │    99.17 │        1 │        1 │          1 │        151 │    600
+        18 │    99.17 │    99.17 │        0 │        2 │          3 │        155 │    600
+
+3. TRAINING DYNAMICS & OVERFITTING ANALYSIS
+--------------------------------------------------------------------------------
+  Total Epochs Trained  : 30
+  Lowest Val Loss Epoch : Epoch 6 (Loss: 0.5771, Val Acc: 71.01%)
+  Best Val Acc Epoch    : Epoch 11 (Loss: 0.5788, Val Acc: 71.17%)
+  Final Val Loss (Ep 30): 0.5988
+  Diagnosis             : Mild overfitting / loss divergence occurred after epoch 11. Train loss dropped from 0.5766 to 0.5357, while validation loss drifted upwards from 0.5788 to 0.5988. Because checkpointing selected epoch 11 (the peak of validation accuracy and within 0.0017 of min val loss), the saved model was not severely overfitted, but further training beyond epoch 11 was unproductive.
+
+4. COMPARISON AGAINST V1 AND V2 ON EXACT SAME TEST DATA
+--------------------------------------------------------------------------------
+  Model Checkpoint                             Accuracy     Macro F1  Total 8PSK Pred
+  ----------------------------------------------------------------------------------
+  Trained 4-Class Model (best_model_4class.pt)       70.36%       71.29%            5,271
+  V1 Checkpoint 4-Way Restr. (best_model.pt)       68.38%       69.45%            4,996
+  V2 Checkpoint 4-Way Restr. (best_model_v2.pt)       86.84%       86.83%            2,980
